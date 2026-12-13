@@ -1,0 +1,88 @@
+{
+  "overall_attrition_rate_pct": 18.16,
+  "total_employees": 1470,
+  "employees_left": 267,
+  "insights": [
+    {
+      "id": "INS-01",
+      "category": "Department Risk",
+      "title": "Sales Leads Organizational Attrition at 23.3%",
+      "metric": "23.3%",
+      "detail": "Sales recorded 102 departures out of 437 employees (23.34%), exceeding the company average of 18.16% and surpassing Research & Development (15.84%)."
+    },
+    {
+      "id": "INS-02",
+      "category": "OverTime Impact",
+      "title": "OverTime Employees Leave at 2.60x the Rate of Non-OverTime Peers",
+      "metric": "2.60x",
+      "detail": "Employees working overtime show a 32.76% attrition rate (133/406), compared to 12.59% (134/1064) for employees without overtime."
+    },
+    {
+      "id": "INS-03",
+      "category": "Tenure Vulnerability",
+      "title": "Early-Tenure Cohort (0-2 yrs) Faces Highest Turnover (26.8%)",
+      "metric": "26.8%",
+      "detail": "Employees with 0-2 yrs at the company experience 26.81% attrition (126/470), whereas 11+ yrs employees drop to 10.51% attrition."
+    },
+    {
+      "id": "INS-04",
+      "category": "Compensation Disparity",
+      "title": "Low (<$3.5k) Band Sees 38.9% Attrition vs 6.8% in Executive ($12k+)",
+      "metric": "-32.0%",
+      "detail": "Leavers earn an average monthly income of $6,616 compared to $9,726 for retained staff (32.0% lower). Attrition peaks in Low (<$3.5k) at 38.94%."
+    },
+    {
+      "id": "INS-05",
+      "category": "Job Satisfaction & Well-Being",
+      "title": "Low Job Satisfaction (Level 1) Drives 26.9% Attrition",
+      "metric": "26.9%",
+      "detail": "Attrition falls from 26.94% at Job Satisfaction Level 1 to 11.50% at Level 4. Similarly, poor Work-Life Balance (Level 1) yields 23.66% attrition vs 14.05% at Level 4."
+    },
+    {
+      "id": "INS-06",
+      "category": "Role Hotspot",
+      "title": "Sales Representative Has Highest Role Turnover at 46.1%",
+      "metric": "46.1%",
+      "detail": "Among all job roles, Sales Representative has the highest attrition (41/89 = 46.07%, avg pay $4,341), compared to Manufacturing Director (2.40%)."
+    },
+    {
+      "id": "INS-07",
+      "category": "Multi-Factor Risk",
+      "title": "126 High-Risk Employees (>=3 Risk Signals) Show 56.4% Attrition",
+      "metric": "26.6%",
+      "detail": "Flagging employees with 3+ concurrent risk indicators (OverTime, low satisfaction, poor WLB, <=2 yrs tenure, income <$3.5k) captures 71 departures \u2014 26.6% of total company attrition from just 8.6% of staff."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "High",
+      "target": "OverTime Management (32.8% Attrition)",
+      "action": "Cap sustained monthly overtime hours and introduce compensatory time-off or workload rebalancing in Sales and Laboratory Technician teams.",
+      "expected_impact": "Directly addresses the single strongest risk multiplier (2x+ baseline turnover)."
+    },
+    {
+      "priority": "High",
+      "target": "Early-Tenure Onboarding (0-2 yrs)",
+      "action": "Launch structured 90-day mentorship, milestone check-ins at 6/12/18 months, and clear career-pathing for employees under 2 years of tenure.",
+      "expected_impact": "Reduces early-stage disengagement where turnover peaks."
+    },
+    {
+      "priority": "High",
+      "target": "Entry-Level Pay Benchmarking (Low (<$3.5k))",
+      "action": "Conduct market salary benchmarking for Sales Representative and Level 1-2 roles earning under $3,500/month, pairing base adjustments with skill-progression bonuses.",
+      "expected_impact": "Narrows the compensation gap driving lower-band exits."
+    },
+    {
+      "priority": "Medium",
+      "target": "Proactive Retention Intervention for High-Risk Cohort",
+      "action": "Implement quarterly HR pulse surveys and flag the 126 employees scoring >=3 risk indicators for stay interviews with HR Business Partners.",
+      "expected_impact": "Enables targeted retention before resignation occurs."
+    },
+    {
+      "priority": "Medium",
+      "target": "Work-Life Balance & Manager Enablement",
+      "action": "Introduce flexible scheduling and manager coaching focused on recognition and workload distribution for teams reporting Job Satisfaction or Work-Life Balance = 1.",
+      "expected_impact": "Improves engagement scores and lowers voluntary exits in mid-career cohorts."
+    }
+  ]
+}

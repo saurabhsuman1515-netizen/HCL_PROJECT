@@ -1,0 +1,13 @@
+Department,JobRole,TotalEmployees,EmployeesLeft,AvgMonthlyIncome,AvgJobSatisfaction,AttritionRatePct
+Human Resources,Human Resources,43,10,6795.12,2.72,23.26
+Human Resources,Manager,18,1,16684.17,3.11,5.56
+Research & Development,Healthcare Representative,130,13,10078.64,2.82,10.0
+Research & Development,Laboratory Technician,290,77,6313.25,2.86,26.55
+Research & Development,Manager,73,4,16230.75,2.9,5.48
+Research & Development,Manufacturing Director,124,3,12142.34,2.73,2.42
+Research & Development,Research Director,71,2,16143.76,2.49,2.82
+Research & Development,Research Scientist,284,55,5932.33,2.79,19.37
+Sales,Manager,35,1,17319.54,2.77,2.86
+Sales,Manufacturing Director,1,0,14379.0,4.0,0.0
+Sales,Sales Executive,312,60,10273.37,2.77,19.23
+Sales,Sales Representative,89,41,4340.57,2.58,46.07

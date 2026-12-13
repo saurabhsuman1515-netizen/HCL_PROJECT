@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Attrition Analysis | Enterprise HR Analytics Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M7 15l4-4 4 3 5-7" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">HR Analytics</div>
+          <div class="brand-sub">Attrition Intelligence</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Dashboard Sections">
+        <a href="#overview" class="nav-link active" data-section="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#attrition-analysis" class="nav-link" data-section="attrition-analysis">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          <span>Attrition Analysis</span>
+        </a>
+        <a href="#employee-insights" class="nav-link" data-section="employee-insights">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+          <span>Employee Insights</span>
+        </a>
+        <a href="#business-insights" class="nav-link" data-section="business-insights">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+          <span>Insights &amp; Actions</span>
+        </a>
+        <a href="#risk-watchlist" class="nav-link" data-section="risk-watchlist">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Risk Watchlist</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="dataset-badge">
+          <span class="badge-dot"></span>
+          <span>Offline Synthetic Dataset</span>
+        </div>
+        <p class="sidebar-note" id="dataset-notice">
+          Synthetic HR Dataset (IBM HR structure, N=1,470, SEED=42).
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-title-wrap">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Sidebar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1>Employee Attrition Analysis</h1>
+            <p class="subtitle">Understanding Employee Turnover Through Data Analytics</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="filter-status-pill" id="active-filter-pill">Showing all 1,470 employees</span>
+          <button class="btn-secondary" id="export-csv-btn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Filtered CSV
+          </button>
+        </div>
+      </header>
+
+      <!-- D. Interactive Filters Bar -->
+      <section class="filter-bar card" aria-label="Interactive Dashboard Filters">
+        <div class="filter-group">
+          <label for="filter-department">Department</label>
+          <select id="filter-department">
+            <option value="All">All Departments</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-gender">Gender</label>
+          <select id="filter-gender">
+            <option value="All">All Genders</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-jobrole">Job Role</label>
+          <select id="filter-jobrole">
+            <option value="All">All Job Roles</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-agegroup">Age Group</label>
+          <select id="filter-agegroup">
+            <option value="All">All Age Groups</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button class="btn-reset" id="reset-filters-btn" type="button">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- A. OVERVIEW -->
+      <section id="overview" class="dashboard-section">
+        <div class="section-head">
+          <h2>A. Executive Overview</h2>
+          <span class="section-tag">Real-time Filtered KPIs</span>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-label">Total Employees</div>
+            <div class="kpi-value" id="kpi-total">0</div>
+            <div class="kpi-sub" id="kpi-retained-sub">0 retained</div>
+          </article>
+          <article class="kpi-card accent-purple">
+            <div class="kpi-label">Employees Left</div>
+            <div class="kpi-value" id="kpi-left">0</div>
+            <div class="kpi-sub">Voluntary / involuntary exits</div>
+          </article>
+          <article class="kpi-card accent-navy">
+            <div class="kpi-label">Attrition Rate</div>
+            <div class="kpi-value" id="kpi-rate">0.0%</div>
+            <div class="kpi-sub" id="kpi-rate-sub">Organization benchmark</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Average Employee Age</div>
+            <div class="kpi-value" id="kpi-age">0.0</div>
+            <div class="kpi-sub">Years across active selection</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Average Monthly Salary</div>
+            <div class="kpi-value" id="kpi-salary">$0</div>
+            <div class="kpi-sub" id="kpi-salary-sub">Mean MonthlyIncome</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- B. ATTRITION ANALYSIS -->
+      <section id="attrition-analysis" class="dashboard-section">
+        <div class="section-head">
+          <h2>B. Attrition Analysis</h2>
+          <span class="section-tag">Structural &amp; Demographic Breakdown</span>
+        </div>
+
+        <div class="chart-grid two-col">
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Department-Wise Attrition</h3>
+                <p>Attrition rate (%) and departed headcount by department</p>
+              </div>
+              <span class="chart-pill">Department</span>
+            </div>
+            <div class="chart-canvas" id="chart-department"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Gender-Wise Attrition</h3>
+                <p>Turnover comparison and workforce share by gender</p>
+              </div>
+              <span class="chart-pill">Gender</span>
+            </div>
+            <div class="chart-canvas" id="chart-gender"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Age-Group Attrition Analysis</h3>
+                <p>Attrition percentage across workforce age cohorts</p>
+              </div>
+              <span class="chart-pill">Age Cohort</span>
+            </div>
+            <div class="chart-canvas" id="chart-agegroup"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Job-Role Attrition Analysis</h3>
+                <p>Roles ranked by highest employee turnover rate</p>
+              </div>
+              <span class="chart-pill">Job Role</span>
+            </div>
+            <div class="chart-canvas" id="chart-jobrole"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- C. EMPLOYEE INSIGHTS -->
+      <section id="employee-insights" class="dashboard-section">
+        <div class="section-head">
+          <h2>C. Employee Insights</h2>
+          <span class="section-tag">Compensation, Workload &amp; Engagement Drivers</span>
+        </div>
+
+        <div class="chart-grid two-col">
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Salary Band vs Attrition</h3>
+                <p>Attrition rate across monthly income brackets</p>
+              </div>
+              <span class="chart-pill">Compensation</span>
+            </div>
+            <div class="chart-canvas" id="chart-salary"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>OverTime vs Attrition</h3>
+                <p>Impact of overtime demands on employee departures</p>
+              </div>
+              <span class="chart-pill">Workload</span>
+            </div>
+            <div class="chart-canvas" id="chart-overtime"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Job Satisfaction Analysis</h3>
+                <p>Attrition rate across satisfaction ratings (1 = Low, 4 = Very High)</p>
+              </div>
+              <span class="chart-pill">Satisfaction</span>
+            </div>
+            <div class="chart-canvas" id="chart-jobsat"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Work-Life Balance Analysis</h3>
+                <p>Attrition rate by work-life rating (1 = Bad, 4 = Best)</p>
+              </div>
+              <span class="chart-pill">Well-Being</span>
+            </div>
+            <div class="chart-canvas" id="chart-wlb"></div>
+          </article>
+        </div>
+
+        <div class="chart-grid one-col" style="margin-top: 18px;">
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Tenure Analysis (Years at Company)</h3>
+                <p>Attrition rate and employee distribution across tenure bands</p>
+              </div>
+              <span class="chart-pill">Tenure</span>
+            </div>
+            <div class="chart-canvas" id="chart-tenure"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- E. BUSINESS INSIGHTS & RECOMMENDATIONS -->
+      <section id="business-insights" class="dashboard-section">
+        <div class="section-head">
+          <h2>D. Automated Business Insights &amp; HR Recommendations</h2>
+          <span class="section-tag">Calculated from Dataset</span>
+        </div>
+
+        <div class="insights-grid" id="insights-grid"></div>
+
+        <div class="card recommendations-card">
+          <div class="chart-header">
+            <div>
+              <h3>Strategic HR Retention Recommendations</h3>
+              <p>Actionable interventions prioritized by estimated attrition reduction impact</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Target Area</th>
+                  <th>Recommended Action</th>
+                  <th>Expected Impact</th>
+                </tr>
+              </thead>
+              <tbody id="recommendations-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- F. HIGH-RISK WATCHLIST -->
+      <section id="risk-watchlist" class="dashboard-section">
+        <div class="section-head">
+          <h2>E. High-Risk Employee Indicators (Filtered Preview)</h2>
+          <span class="section-tag" id="watchlist-count-tag">Score &ge; 3 Risk Signals</span>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee ID</th>
+                  <th>Department</th>
+                  <th>Job Role</th>
+                  <th>Age</th>
+                  <th>Monthly Income</th>
+                  <th>Tenure (Yrs)</th>
+                  <th>OverTime</th>
+                  <th>Job Sat.</th>
+                  <th>Risk Score</th>
+                  <th>Attrition</th>
+                </tr>
+              </thead>
+              <tbody id="watchlist-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="dashboard-footer">
+        <span>Employee Attrition Analysis &bull; Synthetic HR Analytics Project (Offline Mode)</span>
+        <span>Built with Python, SQLite, HTML5, CSS3 &amp; Native SVG/JS</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Tooltip Element -->
+  <div class="svg-tooltip" id="svg-tooltip" role="status" aria-hidden="true"></div>
+
+  <!-- Offline Data Payload + Dashboard Script -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

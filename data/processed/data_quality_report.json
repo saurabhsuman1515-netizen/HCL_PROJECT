@@ -1,0 +1,77 @@
+{
+  "dataset_source": "Synthetic HR Dataset (IBM HR Analytics structure, SEED=42)",
+  "raw_file": "C:\\Users\\SAURABH SUMAN\\.gemini\\antigravity\\scratch\\employee-attrition-analysis\\data\\raw\\employee_attrition.csv",
+  "cleaned_file": "C:\\Users\\SAURABH SUMAN\\.gemini\\antigravity\\scratch\\employee-attrition-analysis\\data\\processed\\employee_attrition_cleaned.csv",
+  "row_counts": {
+    "raw_rows": 1495,
+    "duplicates_removed": 25,
+    "cleaned_rows": 1470
+  },
+  "missing_values_raw": {
+    "MonthlyIncome": 10,
+    "YearsAtCompany": 18,
+    "TotalWorkingYears": 14,
+    "JobSatisfaction": 10,
+    "WorkLifeBalance": 8,
+    "BusinessTravel": 6
+  },
+  "total_missing_cells_raw": 66,
+  "total_missing_cells_cleaned": 0,
+  "invalid_and_outlier_checks": {
+    "text_format_standardizations": 6,
+    "invalid_non_positive_salaries_fixed": 3,
+    "invalid_salary_employee_ids": [
+      "SYN-1351",
+      "SYN-1979",
+      "SYN-2182"
+    ],
+    "iqr_upper_fence_monthly_income": 25343.5,
+    "domain_upper_threshold_monthly_income": 25343.5,
+    "salary_outliers_imputed": 5,
+    "salary_outlier_records": [
+      {
+        "EmployeeID": "SYN-2417",
+        "JobRole": "Research Scientist",
+        "JobLevel": 2,
+        "OriginalMonthlyIncome": 96000.0
+      },
+      {
+        "EmployeeID": "SYN-1263",
+        "JobRole": "Research Scientist",
+        "JobLevel": 2,
+        "OriginalMonthlyIncome": 112000.0
+      },
+      {
+        "EmployeeID": "SYN-1220",
+        "JobRole": "Laboratory Technician",
+        "JobLevel": 3,
+        "OriginalMonthlyIncome": 148000.0
+      },
+      {
+        "EmployeeID": "SYN-1485",
+        "JobRole": "Research Scientist",
+        "JobLevel": 1,
+        "OriginalMonthlyIncome": 134000.0
+      },
+      {
+        "EmployeeID": "SYN-1730",
+        "JobRole": "Manufacturing Director",
+        "JobLevel": 4,
+        "OriginalMonthlyIncome": 89500.0
+      }
+    ],
+    "negative_years_at_company_fixed": 3,
+    "negative_total_working_years_fixed": 0,
+    "years_in_role_exceeded_company_capped": 7,
+    "years_since_promo_exceeded_company_capped": 0
+  },
+  "cleaned_summary_stats": {
+    "attrition_yes_count": 267,
+    "attrition_no_count": 1203,
+    "attrition_rate_pct": 18.16,
+    "avg_age": 37.04,
+    "avg_monthly_income": 9161.37,
+    "min_monthly_income": 2050,
+    "max_monthly_income": 19950
+  }
+}
